@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="no-referrer">
-    <title>Second Story - Email Verification</title>
+    <title>Second Story - Email Verified</title>
 
     <style>
         * {
@@ -15,7 +14,7 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #F8F2E7;
+            background: #F8F2E7;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -36,17 +35,17 @@
             margin-bottom: 32px;
         }
 
-        .status-icon {
-            background-color: #E3EEDC;
-            color: #48834D;
+        .icon {
             width: 80px;
             height: 80px;
             border-radius: 50%;
+            background: #E3EEDC;
+            color: #48834D;
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 42px;
-            margin: 0 auto 24px;
+            align-items: center;
+            font-size: 44px;
+            margin: auto auto 24px;
         }
 
         h1 {
@@ -58,22 +57,6 @@
             color: #78695A;
             line-height: 1.6;
         }
-
-        .button {
-            display: block;
-            background-color: #895B2C;
-            color: white;
-            padding: 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            margin-top: 28px;
-            font-weight: bold;
-        }
-
-        .note {
-            font-size: 13px;
-            margin-top: 20px;
-        }
     </style>
 </head>
 
@@ -81,51 +64,18 @@
     <div class="container">
         <div class="brand">Second Story</div>
 
-        <div class="status-icon" id="icon">i</div>
+        <div class="icon">✓</div>
 
-        <h1 id="heading">Email Verification</h1>
+        <h1>Email Verified Successfully!</h1>
 
-        <p id="message">
-            Return to Second Story to check your account
-            and log in.
+        <p>
+            Your email address has been verified successfully.
+            You can now log in to your Second Story account.
         </p>
 
-        <a class="button" id="openApp"
-           href="secondstory://auth-callback">
-            Open Second Story
-        </a>
-
-        <p class="note">
-            Using a computer? Open the Second Story
-            mobile application manually to log in.
-        </p>
+        <p>Thank you for joining Second Story!</p>
     </div>
-
-    <script>
-        const query = new URLSearchParams(window.location.search);
-        const hash = new URLSearchParams(
-            window.location.hash.substring(1)
-        );
-
-        const error = query.get("error") || hash.get("error")
-            || query.get("error_code") || hash.get("error_code");
-
-        if (error) {
-            document.getElementById("icon").textContent = "!";
-            document.getElementById("icon").style.color = "#B3261E";
-            document.getElementById("heading").textContent =
-                "Verification Unsuccessful";
-            document.getElementById("message").textContent =
-                "Your confirmation link may be invalid or expired. Please request a new confirmation email.";
-        } else if (query.has("code")) {
-            document.getElementById("icon").textContent = "✓";
-            document.getElementById("heading").textContent =
-                "Email Verified Successfully!";
-            document.getElementById("message").textContent =
-                "You can now return to Second Story and log in to your account.";
-        }
-
-        history.replaceState(null, "", window.location.pathname);
-    </script>
 </body>
 </html>
+
+
